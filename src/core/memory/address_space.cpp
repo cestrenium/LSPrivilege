@@ -73,7 +73,14 @@ namespace lsprivilege::memory {
         }
         *this = ResolvedAddresses{};
         soc = family;
-        const auto image = target::KernelAddress<target::ImageAddressDomain>(kernel::KIMAGE_TEXT_BASE)
+        /* Profile override for the kernel _text virtual base. Non-GKI 4.19
+         * kernels map _text in the linear-map region (0xffffff80xxxxxxxx)
+         * rather than the GKI vmalloc region (0xffffffc0xxxxxxxx). Without
+         * this override every image→direct-map translation fails because the
+         * compiled KIMAGE_TEXT_BASE rejects addresses in the lower region. */
+        text_base = static_cast<uintptr_t>(
+            values->misc.kernel_text_base.value_or(kernel::KIMAGE_TEXT_BASE));
+        const auto image = target::KernelAddress<target::ImageAddressDomain>(text_base)
                 .checked_add(values->offsets.init_cred);
         if (!image) {
             errno = ERANGE;
@@ -119,8 +126,8 @@ namespace lsprivilege::memory {
     ResolvedAddresses::data_alias_checked(
         target::KernelAddress<target::ImageAddressDomain> image_address) const noexcept {
         const uintptr_t image = image_address.value();
-        if (image < kernel::KIMAGE_TEXT_BASE) return std::nullopt;
-        const uintptr_t offset = image - kernel::KIMAGE_TEXT_BASE;
+        if (image < text_base) return std::nullopt;
+        const uintptr_t offset = image - text_base;
         const auto physical = kernel_phys_load.checked_add(offset);
         if (!physical || physical->value() < phys_offset) return std::nullopt;
         const uintptr_t direct =
