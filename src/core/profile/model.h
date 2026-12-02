@@ -115,6 +115,13 @@ namespace lsprivilege::profile {
          * devices whose DRAM base differs from the built-in default can
          * override it without a rebuild. */
         std::optional<uint64_t> kernel_phys_offset;
+        /* Kernel virtual _text base. Absence falls back to the compiled
+         * KIMAGE_TEXT_BASE (GKI 5.10+ vmalloc-region base
+         * 0xffffffc080000000). Non-GKI 4.19 ARM64 kernels map _text in the
+         * linear-map region (0xffffff8008080000) and must override this
+         * field, otherwise symbol_image() computes addresses in the wrong
+         * virtual region and KASLR slide detection fails. */
+        std::optional<uint64_t> kernel_text_base;
         std::optional<uint8_t> compact_waiter;
         std::optional<uint32_t> kernelsnitch_collisions;
         std::optional<uint32_t> mm_struct_sz;

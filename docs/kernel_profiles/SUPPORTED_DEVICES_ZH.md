@@ -24,7 +24,7 @@ W3 seccomp bypass，即使并非必需，也能节省时间。
 
 | Kernel                                                 | Devices                                                          |
 |--------------------------------------------------------|------------------------------------------------------------------|
-| `4.19.157-perf-g79f9ecb73106`                          | Xiaomi Redmi 10C (fog) · **不可用**（非 GKI 4.19；profile 已生成但 exploit 不兼容 —— 见 research 分支） |
+| `4.19.157-perf-g79f9ecb73106`                          | Xiaomi Redmi 10C (fog) · **待真机验证**（非 GKI 4.19；profile 已生成，代码已适配，需真机测试） |
 | `5.10.236-android12-9-00014-gb97c62c4e7d1`             | Sony Xperia 5 IV (SO-54C / PDX-224)                              |
 | `5.15.41-android13-8-g8dc4c75ab7d8-ab1673212412`       | MEIZU 20 Pro · 推荐Shizuku                                        |
 | `5.15.119-android13-8-g6ff5097ee32a-ab1764665171`      | MEIZU 21 Note                                                    |
