@@ -21,7 +21,13 @@ namespace lsprivilege::profile {
 
     template<typename F>
     inline uint64_t symbol_image(F get, uint64_t fallback) {
-        return lsprivilege::kernel::KIMAGE_TEXT_BASE +
+        const kernel_offsets *values =
+                lsprivilege::session::g_exploit_session.profile.values();
+        const uint64_t base =
+                (values && values->misc.kernel_text_base)
+                        ? *values->misc.kernel_text_base
+                        : lsprivilege::kernel::KIMAGE_TEXT_BASE;
+        return base +
                static_cast<uint64_t>(symbol_u32(get, static_cast<uint32_t>(fallback)));
     }
 

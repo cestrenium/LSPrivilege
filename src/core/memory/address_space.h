@@ -23,6 +23,11 @@ namespace lsprivilege::memory {
         /* DRAM base (linear-map PHYS_OFFSET). Defaults to the compiled
          * P0_PHYS_OFFSET; a profile may override it via kernel_phys_offset. */
         uintptr_t phys_offset = 0;
+        /* Kernel virtual _text base. Defaults to the compiled
+         * KIMAGE_TEXT_BASE; a profile may override it via kernel_text_base
+         * (required for non-GKI 4.19 kernels that map _text in the
+         * linear-map region instead of the GKI vmalloc region). */
+        uintptr_t text_base = 0;
         target::KernelAddress<target::ImageAddressDomain> init_cred_image;
 
         int32_t init(const lsprivilege::profile::TargetProfile *profile);
